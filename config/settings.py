@@ -15,6 +15,8 @@ from django.conf.global_settings import AUTH_USER_MODEL
 from dotenv import load_dotenv
 import os 
 
+from django.conf.global_settings import AUTH_USER_MODEL   # DELETE
+
 load_dotenv()  # Load environment variables from .env file
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv('SECRET_KEY')

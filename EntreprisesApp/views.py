@@ -6,6 +6,8 @@ from .forms import EntrepriseForm , UtulisateurForm
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth import get_user_model, logout
 
+from django.contrib.auth import login
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 
 # Create your views here.
@@ -47,7 +49,7 @@ class Inscription(CreateView):
     model = Utilisateur
     form_class = UtulisateurForm
     template_name = 'entreprise/inscription.html'
-    success_url = reverse_lazy('entreprise:login')  
+    success_url = reverse_lazy('entreprise:Login_Entreprise')  
 
 class ProfileUpdateView(LoginRequiredMixin, UpdateView):
     model = get_user_model()
