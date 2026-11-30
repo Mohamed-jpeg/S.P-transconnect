@@ -7,7 +7,7 @@ class ExpeditionSerializer( serializers.ModelSerializer ):
     class Meta():
         model = Expedition
         fields = '__all__'
-        readonly = [ 'reference','created_at','updated_at' ]
+        readonly = [ 'reference','created_at','updated_at' , 'entreprise' ]
     
     def validate_date_souhaitee():
         if value < timezone.now().date():

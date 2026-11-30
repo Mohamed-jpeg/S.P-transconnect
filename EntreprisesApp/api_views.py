@@ -4,6 +4,7 @@ from .models import Entreprise
 from rest_framework.permissions import IsAuthenticated
 from config.permissions import IsChargeur, IsOwnerEntrepriseOrAdmin
 
+
 class EntrepriseViewSet(viewsets.ModelViewSet):
     queryset = Entreprise.objects.all().order_by('-created_at')
     serializer_class = EntrepriseSerializer
