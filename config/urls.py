@@ -21,8 +21,26 @@ import ExpeditionsApp
 import VehiculesApp
 import OffresApp
 import EntreprisesApp
+from ExpeditionsApp.api_views import ExpeditionViewSet
+from EntreprisesApp.api_views import EntrepriseViewSet
+from OffresApp.api_views import OffresViewSet
+from VehiculesApp.api_views import VehiculeViewSet
+from rest_framework.authtoken.views import obtain_auth_token
+
+
+from rest_framework.routers import DefaultRouter
+
+router = DefaultRouter()
+router.register('expedtions',ExpeditionViewSet)
+router.register('Entreprise',EntrepriseViewSet)
+router.register('Offre',OffresViewSet)
+router.register('Vehicule',VehiculeViewSet)
+
 
 urlpatterns = [
+    path('api/',include(router.urls)),
+    path('api/auth/token/', obtain_auth_token),
+    path('api-auth/', include('rest_framework.urls')),
     path('admin/', admin.site.urls),
     path('expedition/',include('ExpeditionsApp.urls') ),
     path('vehicule/',include('VehiculesApp.urls') ),

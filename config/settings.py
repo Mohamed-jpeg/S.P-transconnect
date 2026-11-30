@@ -49,6 +49,9 @@ INSTALLED_APPS = [
     'VehiculesApp',
     'ExpeditionsApp',
     'OffresApp',
+    'rest_framework',
+    'django_filters',#the order of rest_framework and django_filters is important, rest_framework should come before django_filters why? Because rest_framework provides the core functionality for building APIs, while django_filters provides additional filtering capabilities. If django_filters comes first, it might interfere with the rest_framework's API functionality.
+    'rest_framework.authtoken',
 ]
 
 MIDDLEWARE = [
@@ -143,3 +146,16 @@ AUTH_USER_MODEL = 'EntreprisesApp.Utilisateur'
 LOGIN_URL = 'entreprise:Login_Entreprise'
 LOGIN_REDIRECT_URL = 'entreprise:home'
 LOGOUT_REDIRECT_URL = 'entreprise:Login_Entreprise'
+
+REST_FRAMEWORK = {
+ # ... filtres et pagination du workshop précédent : à conserver ...
+ 'DEFAULT_AUTHENTICATION_CLASSES': [
+ 'rest_framework.authentication.TokenAuthentication',
+ 'rest_framework.authentication.SessionAuthentication',
+ 'rest_framework.authentication.BasicAuthentication',
+ ],
+ 'DEFAULT_PERMISSION_CLASSES': [
+ 'rest_framework.permissions.IsAuthenticated',
+ ]
+}
+

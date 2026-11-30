@@ -1,6 +1,6 @@
 from django import forms
 from .models import Entreprise , Utilisateur
-
+from django.contrib.auth.forms import UserCreationForm
 
 class EntrepriseForm(forms.ModelForm):
     class Meta:
@@ -13,7 +13,7 @@ class EntrepriseForm(forms.ModelForm):
             "gerant",
         ]
 
-class UtulisateurForm(forms.ModelForm):
+class UtulisateurForm(UserCreationForm):
     class Meta:
         model = Utilisateur
         fields=[

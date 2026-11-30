@@ -16,4 +16,5 @@ urlpatterns = [
     path('deleteView/<int:pk>/',ExpeditionDeleteView.as_view(),name='deleteview'),
     path('create/', ExpeditionCreateView.as_view(), name='createview'),
     path('update/<int:pk>/', ExpeditionUpdateView.as_view(), name='updateview'),
+
 ]

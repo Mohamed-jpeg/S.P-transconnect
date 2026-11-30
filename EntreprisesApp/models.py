@@ -59,7 +59,7 @@ class Utilisateur(AbstractUser):
         choices=[
             ('chargeur', 'Chargeur'),
             ('transporteur', 'Transporteur'),
-            ('administration', 'Administration'),
+            #('administration', 'Administration'),
         ]
     )
 
